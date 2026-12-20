@@ -1,13 +1,11 @@
 // Service Worker - Network First キャッシュ戦略
-const CACHE_NAME = 'msite-cache-v1';
+const CACHE_NAME = 'msite-cache-v2';
 
 // キャッシュする静的アセット
 const STATIC_ASSETS = [
     '/',
     '/index.html',
-    '/bucketlist.html',
     '/letter.html',
-    '/shopping.html',
     '/offline.html',
     '/manifest.json',
     '/icon-192.svg',
@@ -42,11 +40,6 @@ self.addEventListener('activate', (event) => {
 
 // フェッチイベント：Network First 戦略
 self.addEventListener('fetch', (event) => {
-    // Supabase APIリクエストはキャッシュしない
-    if (event.request.url.includes('supabase.co')) {
-        return;
-    }
-
     event.respondWith(
         fetch(event.request)
             .then((response) => {
